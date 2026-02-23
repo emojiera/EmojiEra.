@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emoji Era | Digital Communication Awareness</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  background-color:#fff9db;
+  overflow-x:hidden;
+  color:#333;
+  line-height:1.7;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Emoji background */
+.emoji-bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+.emoji-bg span{
+  position:absolute;
+  animation: floatAndTwist 20s linear infinite;
+  opacity:0.6;
+}
+@keyframes floatAndTwist{
+  0%{transform:translateY(100vh) rotate(0);opacity:0;}
+  10%,90%{opacity:0.6;}
+  100%{transform:translateY(-10vh) rotate(360deg);opacity:0;}
+}
+
+/* Header */
+header{
+  background:linear-gradient(90deg,#3a3a70,#5a5ab0);
+  color:#fff;
+  padding:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+header h1{
+  font-family:'Playfair Display',serif;
+  font-size:48px;
+  background:rgba(255,255,255,.15);
+  padding:8px 20px;
+  border-radius:10px;
+  border-bottom:4px solid #ffd966;
+}
+.menu-btn{
+  position:absolute;
+  left:20px;
+  background:none;
+  border:none;
+  font-size:28px;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* Drawer */
+.drawer{
+  position:fixed;
+  top:0;
+  left:-260px;
+  width:260px;
+  height:100%;
+  background:#1e1e2f;
+  padding:20px;
+  transition:.3s;
+  z-index:2000;
+}
+.drawer a{
+  display:block;
+  color:#fff;
+  margin:15px 0;
+  text-decoration:none;
+  padding:10px 15px;
+  border-radius:12px;
+  transition: all 0.3s ease;
+  font-weight:500;
+}
+/* Menu hover highlight */
+.drawer a:hover{
+  background: linear-gradient(135deg, #fff9c4, #fff59d);
+  border-left:6px solid #ffd54f;
+  transform: scale(1.03);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  color:#333;
+}
+
+/* Sections */
+section{
+  display:none;
+  padding:70px 12%;
+  flex-grow:1;
+}
+section.active{display:block;}
+
+/* Highlight blocks */
+.highlight{
+  background: linear-gradient(135deg, #fff9c4, #fff59d); /* soft pastel yellow gradient */
+  border-left:8px solid #ffd54f; /* golden accent */
+  padding:22px;
+  border-radius:14px;
+  margin-bottom:22px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.highlight:hover{
+  transform: scale(1.03);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+  background: linear-gradient(135deg, #fff176, #ffe082); /* slightly brighter hover */
+}
+
+/* 🔥 POP-IN SEQUENTIAL ANIMATION */
+@keyframes popIn{
+  0%{transform:scale(0.5);opacity:0;}
+  70%{transform:scale(1.08);opacity:1;}
+  100%{transform:scale(1);opacity:1;}
+}
+.pop{
+  opacity:0;
+  animation:popIn .8s ease forwards;
+}
+/* Sequential delays */
+.delay-1{animation-delay:0s;}
+.delay-2{animation-delay:.4s;}
+.delay-3{animation-delay:.8s;}
+.delay-4{animation-delay:1.2s;}
+.delay-5{animation-delay:1.6s;}
+.delay-6{animation-delay:2s;}
+.delay-7{animation-delay:2.4s;}
+.delay-8{animation-delay:2.8s;}
+
+/* Objectives layout */
+.objectives-content{
+  display:flex;
+  align-items:flex-start;
+  gap:20px;
+  justify-content:space-between; /* text left, image right */
+}
+.objectives-content img{
+  width:180px;
+  border-radius:12px;
+  flex-shrink:0;
+  margin-left:auto;
+  transition: transform .3s ease;
+}
+.objectives-content img:hover{
+  transform:scale(1.1);
+}
+
+/* Set uniform font size for intro, objectives, scope */
+.highlight p, .highlight ul{
+  font-size:22px;
+}
+
+/* Cards */
+.card{
+  background:#ffffffcc;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+  transition: transform .3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.card:hover{
+  transform: scale(1.03);
+  box-shadow:0 8px 20px rgba(0,0,0,.15);
+  background:#fff8e0;
+}
+
+/* Age grid */
+.age-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+}
+
+/* Buttons */
+button{
+  background:#3a3a70;
+  color:#fff;
+  border:none;
+  padding:12px 20px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* Nav buttons */
+.nav-btns{text-align:center;margin:20px;}
+.nav-btns button{
+  background:linear-gradient(90deg,#ffb347,#ffcc33);
+  color:#1e1e2f;
+  font-size:18px;
+}
+
+footer{
+  background:#3a3a70;
+  color:#fff;
+  text-align:center;
+  padding:18px;
+  width:100%;
+  margin-top:auto;   /* pushes footer to bottom naturally */
+}
+.survey-card{
+  background:linear-gradient(135deg,#fff9c4,#fffde7);
+  border:2px solid #ffe082;
+  border-radius:20px;
+  padding:35px;
+  margin-top:30px;
+}
+
+.survey-q{
+  background:#ffffff;
+  border-left:6px solid #ffd54f;
+  padding:18px 22px;
+  margin-bottom:18px;
+  border-radius:14px;
+}
+
+.survey-q p{
+  font-size:20px;
+  font-weight:500;
+  color:#333;
+  margin-bottom:8px;
+}
+
+.survey-options{
+  font-size:18px;
+}
+
+.survey-options label{
+  margin-right:25px;
+  cursor:pointer;
+}
+
+.survey-submit button{
+  background:linear-gradient(90deg,#ffb347,#ffcc33);
+  color:#1e1e2f;
+  font-size:18px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+}
+.research-chart{
+    width:100%;
+    max-width:1000px;
+    height:auto;
+    display:block;
+    margin:40px auto;
+  }
+#key-insights{
+  background: transparent;
+  border-left:none;
+  box-shadow:none;
+  padding:20px 0;
+}
+.research-block{
+  background:#ffffff;
+  border-radius:18px;
+  padding:30px;
+  margin:40px auto;
+  max-width:1000px;
+  box-shadow:0 10px 28px rgba(0,0,0,0.12);
+}
+/* Increase Summary heading size */
+.highlight h3{
+  font-size:28px;
+  font-weight:600;
+}
+/* Increase section main headings */
+#tips h2,
+#survey > h2{
+  font-size:36px;
+  font-weight:700;
+}
+/* Center Survey & Feedback heading */
+#survey > h2{
+  text-align:center;
+  font-size:38px;
+  font-weight:700;
+  margin-bottom:30px;
+}
+/* Survey form background wrapper */
+.survey-wrapper{
+  display:flex;
+  justify-content:center;
+}
+
+.survey-bg{
+  background:#ffffff;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.15);
+  width:80%;
+  max-width:900px;
+}
+/* FAQ MAIN BOX */
+.faq-box{
+  background: linear-gradient(135deg, #fff9c4, #fffde7);
+  border-radius: 22px;
+  padding: 35px;
+  margin-top: 30px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  border-left: 10px solid #ffd54f;
+}
+
+/* FAQ HEADING */
+.faq-box h2{
+  text-align: center;
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #3a3a70;
+}
+
+/* EACH QUESTION CARD */
+.faq-item{
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  border-left: 6px solid #ffca28;
+}
+
+/* HOVER EFFECT */
+.faq-item:hover{
+  transform: scale(1.03);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+  background: #fff8e1;
+}
+
+/* QUESTION TEXT */
+.faq-item h4{
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+/* ANSWER TEXT */
+.faq-item p{
+  font-size: 18px;
+  color: #555;
+  margin: 0;
+}
+
+.yt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.yt-thumb {
+  position: relative;
+  cursor: pointer;
+}
+
+.yt-thumb img {
+  width: 100%;
+  display: block;
+}
+
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  color: white;
+  text-shadow: 1px 1px 5px black;
+  pointer-events: none;
+}
+
+.awareness-tips {
+  margin-top: 15px;
+}
+
+.awareness-tips ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+.awareness-tips li {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+/* ===== COMMUNITY FORUM SECTION ===== */
+
+#forum {
+    padding: 80px 20px;      /* thoda extra space */
+    background: transparent;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    min-height: 80vh;
+    box-sizing: border-box;
+    margin: 80px 0;          /* top + bottom space dono */
+}
+
+#forum::before {
+    content: "";
+    position: absolute;
+    inset: 0;                /* top:0 left:0 right:0 bottom:0 ka short form */
+    background: transparent;
+    border-radius: 25px;
+    box-shadow: none;
+    z-index: -1;
+    pointer-events: none;
+}
+/* Centered Stylish Heading */
+#forum h2{
+    font-size:40px;
+    margin-bottom:35px;
+    font-weight:700;
+    color:#2c3e50;
+    letter-spacing:1px;
+    position:relative;
+    display:inline-block;
+}
+
+/* underline decoration */
+#forum h2::after{
+    content:"";
+    display:block;
+    width:70%;
+    height:4px;
+    margin:10px auto 0;
+    border-radius:10px;
+    background:linear-gradient(90deg,#4facfe,#00f2fe);
+}
+
+/* Card Styling */
+#forum .card{
+    max-width:900px;
+    margin:auto;
+    padding:35px;
+    border-radius:20px;
+    background:white;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+/* Hover effect */
+#forum .card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 25px 55px rgba(0,0,0,0.15);
+}
+
+/* Icon Styling */
+#forum .icon{
+    font-size:40px;
+    color:#4facfe;
+    margin-bottom:15px;
+}
+
+/* Paragraph */
+#forum p{
+    color:#555;
+    line-height:1.6;
+    font-size:16px;
+}
+
+/* iframe styling */
+#forum iframe{
+    margin-top:20px;
+    transition:0.4s;
+}
+
+#forum iframe:hover{
+    transform:scale(1.01);
+}/* Highlight blog/form area */
+
+#forum iframe{
+    margin-top:25px;
+    padding:10px;
+    background:linear-gradient(135deg,#e3f2fd,#ffffff);
+    border:3px solid #4facfe;
+    border-radius:18px;
+    box-shadow:0 15px 35px rgba(79,172,254,0.25);
+    transition:0.4s;
+}
+
+/* Glow effect on hover */
+#forum iframe:hover{
+    box-shadow:0 20px 45px rgba(79,172,254,0.45);
+    transform:scale(1.01);
+}
+/* 🔐 Safety Practices Highlight Box */
+.safety-box{
+  margin:40px auto;
+  max-width:900px;
+  background:linear-gradient(135deg,#e3f2fd,#ffffff);
+  border-left:10px solid #2196f3;
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 12px 30px rgba(33,150,243,0.25);
+  transition:0.3s ease;
+}
+
+.safety-box:hover{
+  transform:scale(1.02);
+  box-shadow:0 18px 40px rgba(33,150,243,0.35);
+}
+
+.safety-box h3{
+  font-size:28px;
+  margin-bottom:15px;
+  color:#0d47a1;
+}
+
+.safety-box ul{
+  font-size:18px;
+  line-height:1.8;
+  padding-left:20px;
+}
+/* 🌟 Honeycomb Highlight Background */
+.honeycomb-wrapper{
+  text-align:center;
+  margin:40px auto;
+  padding:35px;
+  max-width:800px;
+  background:linear-gradient(135deg,#fff9c4,#fffde7);
+  border-left:8px solid #ffd54f;
+  border-radius:25px;
+  box-shadow:0 15px 40px rgba(255,193,7,0.3);
+  transition:0.3s ease;
+}
+
+.honeycomb-wrapper:hover{
+  transform:scale(1.02);
+  box-shadow:0 20px 50px rgba(255,193,7,0.45);
+}
+
+.honeycomb-wrapper h3{
+  margin-bottom:20px;
+  font-size:26px;
+  color:#3a3a70;
+}
+
+.honeycomb-img{
+  max-width:100%;
+  width:600px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}/* 🎥 Real Life Video Section */
+.real-video-section{
+  margin:50px auto;
+  max-width:900px;
+  background:linear-gradient(135deg,#fff8e1,#ffffff);
+  padding:30px;
+  border-radius:25px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.1);
+  transition:0.3s ease;
+}
+
+.real-video-section:hover{
+  transform:scale(1.01);
+}
+
+.real-video-section h3{
+  text-align:center;
+  font-size:28px;
+  margin-bottom:20px;
+  color:#3a3a70;
+}
+
+.video-wrapper{
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.case-study{
+  margin-top:25px;
+  background:#ffffff;
+  padding:20px;
+  border-left:8px solid #ffb347;
+  border-radius:15px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+.case-study h4{
+  margin-bottom:12px;
+  font-size:22px;
+  color:#2c3e50;
+}
+
+.case-study p{
+  font-size:18px;
+  line-height:1.7;
+  margin-bottom:12px;
+}
+/* ===== CLEAN FORUM ALIGNMENT ===== */
+
+#forum{
+  position: relative;
+  z-index: 2;
+  margin-top: 0;          /* remove extra gap */
+  padding-top: 40px;      /* controlled top spacing */
+  padding-bottom: 20px;  /* footer safe space */
+}
+
+/* make sure previous section doesn't push it */
+section{
+  margin-bottom: 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="emoji-bg" id="emojiBg"></div>
+
+<header>
+<button class="menu-btn" onclick="openMenu()">☰</button>
+<h1>😊 Emoji Era: Digital Communication Awareness 🌍</h1>
+</header>
+
+<div id="drawer" class="drawer">
+<a href="#" onclick="closeMenu()">❌ Close</a>
+<a href="#" onclick="showPage('home')">🏠 Home</a>
+<a href="#" onclick="showPage('research')">📊 Research</a>
+<a href="#" onclick="showPage('tips')">💡 Awareness Tips</a>
+<a href="#" onclick="showPage('survey')">📝 Survey</a>
+<a href="#" onclick="showPage('media')">🖼️ Media Gallery</a>
+<a href="#" onclick="showPage('chatbot')">🤖 Chatbot</a>
+<a href="#" onclick="showPage('forum')">💬 Community Forum</a>
+<a href="#" onclick="showPage('resources')">🔗 Resources / Links</a>
+<a href="#" onclick="showPage('contact')">📞 Contact</a>
+</div>
+
+<!-- HOME -->
+<section id="home" class="active">
+
+<div class="highlight pop delay-1">
+<h2>📌 Introduction</h2>
+<p>Welcome to our AI-powered world 🌟 where emojis shape modern communication.</p>
+</div>
+
+<div class="highlight pop delay-2">
+<h2>🎯 Objectives</h2>
+<div class="objectives-content">
+  <ul>
+    <li>Analyze emoji usage patterns across demographics</li>
+    <li>Identify variations in interpretation by generation and culture</li>
+    <li>Advocate for safe, inclusive digital communication practices</li>
+  </ul>
+  <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=150&h=150&fit=crop">
+</div>
+</div>
+
+<div class="highlight pop delay-3">
+<h2>🌐 Scope of Awareness</h2>
+<p>
+This project targets students, professionals, educators, parents, and senior citizens
+who actively use digital communication platforms.
+</p>
+</div>
+
+<div class="highlight pop delay-4">
+<h2>🧑‍🤝‍🧑 Emoji Usage by Age Group</h2>
+<div class="age-grid">
+  <div class="card pop delay-5" style="max-width:220px;">
+    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=220&h=140&fit=crop&crop=face" style="width:100%;border-radius:12px;">
+    <h3>Teens <br>(13–19)</h3>
+    <p>High frequency, playful and expressive</p>
+  </div>
+  <div class="card pop delay-6" style="max-width:220px;">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=220&h=140&fit=crop&crop=face" style="width:100%;border-radius:12px;">
+    <h3>Young Adults<br>(20–35)</h3>
+    <p>Use emojis with GIFs and memes</p>
+  </div>
+  <div class="card pop delay-7" style="max-width:220px;">
+    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=220&h=140&fit=crop&crop=face" style="width:100%;border-radius:12px;">
+    <h3>Adults <br>(36–55)</h3>
+    <p>Moderate professional use</p>
+  </div>
+  <div class="card pop delay-8" style="max-width:220px;">
+    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=220&h=140&fit=crop&crop=face" style="width:100%;border-radius:12px;">
+    <h3>Seniors<br>(56+)</h3>
+    <p>Selective emotional use</p>
+  </div>
+</div>
+</div>
+
+</section>
+
+<!-- RESEARCH SECTION -->
+<section id="research">
+
+  <div class="card pop delay-1">
+    <h2>📊 Research Findings</h2>
+    <p>
+      This study investigates generational trends in the use of emojis and GIFs
+      in digital communication.
+    </p><br>
+  </div>
+
+  <!-- ✅ UPDATED SUMMARY WITH BULLET POINTS -->
+  <div class="highlight pop delay-2">
+    <h3>📝 Summary</h3>
+    <ul>
+      <li>The study analyzes emoji and GIF usage patterns across different generations.</li>
+      <li>Data was collected through surveys and interviews with 50 participants.</li>
+      <li>Older generations use emojis cautiously and view them as less professional.</li>
+      <li>Younger generations rely on emojis and GIFs to express emotions and tone.</li>
+      <li>While emojis and GIFs enhance communication, they sometimes lead to misunderstandings, especially across generations.</li>
+      <li>Proper emoji awareness is essential to avoid miscommunication in digital spaces.</li>
+          </ul>
+  </div>
+
+  <div class="highlight pop delay-3" id="charts">
+   <!-- CHARTS & GRAPHS -->
+  <div class="research-item">
+    <h3>📊 Charts & Graphs</h3>
+    
+         <!-- PLACEHOLDER FOR CHART IMAGE -->
+    <img src="chart.jpg" alt="Research Chart" class="research-chart">
+  </div>
+
+ <div class="highlight pop delay-5">
+  <h3>🔑 Key Insights</h3>
+  <ul>
+    <li>Emojis and GIFs are used frequently in both personal and professional communication.</li>
+    <li>Facial expression emojis are the most preferred for expressing tone and emotion.</li>
+    <li>While emojis enhance engagement, they can sometimes cause misunderstandings.</li>
+    <li>Clear guidelines can support the effective use of emojis in professional contexts.</li>
+  </ul>
+</div>
+
+
+  <div class="card pop delay-5">
+    <h3>⬇️ Download Full Research Paper</h3>
+    <iframe 
+    src="gauri.pdf"
+    width="100%"
+    height="600px"
+    style="border: none; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15);">
+  </iframe>
+
+</div>
+
+  </div>
+
+
+</section>
+<section id="tips">
+  <div class="card" style="padding:20px; max-width:800px; margin:auto; background:#fff; border-radius:15px; box-shadow:0 4px 20px rgba(0,0,0,0.1);">
+    <h2 style="text-align:center;">💡 Awareness Tips</h2>
+    <p style="text-align:center; margin-bottom:30px;">Use emojis wisely according to context.</p>
+
+    <div class="awareness-tips" style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
+
+      <!-- Do's -->
+      <div class="dos box" style="flex:1; min-width:250px; padding:20px; border-radius:15px; background-color:#28a745; color:white; box-shadow:0 4px 15px rgba(0,0,0,0.2); animation:float 2s ease-in-out infinite alternate;">
+        <h3>✅ Do’s</h3>
+        <ul style="margin-top:15px; line-height:1.6;">
+          <li>Use emojis to make messages more expressive.</li>
+          <li>Share emoji knowledge responsibly.</li>
+          <li>Encourage positive and respectful communication.</li>
+          <li>Use emojis to enhance learning or tutorials.</li>
+          <li>Give credit if sharing someone else’s emoji designs.</li>
+        </ul>
+      </div>
+
+      <!-- Don'ts -->
+      <div class="donts box" style="flex:1; min-width:250px; padding:20px; border-radius:15px; background-color:#dc3545; color:white; box-shadow:0 4px 15px rgba(0,0,0,0.2); animation:float 2s ease-in-out infinite alternate;">
+        <h3>❌ Don’ts</h3>
+        <ul style="margin-top:15px; line-height:1.6;">
+          <li>Do not spam emojis excessively.</li>
+          <li>Avoid using offensive or inappropriate emojis.</li>
+          <li>Do not copy someone else’s emoji work without permission.</li>
+          <li>Do not use emojis to mislead or trick others.</li>
+          <li>Avoid overloading messages with too many emojis.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+<!-- Honeycomb Image -->
+<!-- 🪜 Step-by-Step Guide Highlight Section -->
+<div class="honeycomb-wrapper">
+  <h3>🪜 Step-by-Step Guide</h3>
+  <img src="awareness.jpg" alt="Emoji Era Safety Guides" class="honeycomb-img">
+</div>
+<!-- 🔐 Safety Practices Section -->
+<div class="safety-box">
+  <h3>🔐 Emoji Safety Practices</h3>
+  <ul>
+    <li>Always consider context before using emojis in serious conversations.</li>
+    <li>Avoid using emojis that may have double meanings.</li>
+    <li>Be culturally sensitive while using certain symbols.</li>
+    <li>In professional emails, limit emoji usage.</li>
+       <li>Educate children about safe and respectful emoji communication.</li>
+      </ul>
+</div>
+<!-- 🎥 Real Life Emoji Video Section -->
+<div class="real-video-section">
+
+  <h3>🎥 Real-Life Emoji Miscommunication</h3>
+
+  <!-- 🔗 Video Link Instead of Embed -->
+  <div class="video-link-box">
+    <p>
+      Watch this real-life based video on emoji misunderstandings:
+    </p>
+
+    <a href="https://www.youtube.com/watch?v=YYwfKQN4VmA" 
+       target="_blank" 
+       style="display:inline-block; margin-top:10px; padding:12px 20px; 
+              background:linear-gradient(90deg,#ffb347,#ffcc33); 
+              color:#1e1e2f; 
+              border-radius:25px; 
+              text-decoration:none; 
+              font-weight:600;">
+       ▶ Watch on YouTube
+    </a>
+  </div>
+
+  <!-- 📚 Case Study -->
+  <div class="case-study">
+    <h4>📚 Real-Life Case Study</h4>
+    <p>
+      In one workplace communication example, a seemingly friendly 😊 emoji used
+      after serious feedback was interpreted as sarcasm by the recipient, leading
+      to confusion and hurt feelings. Both sender and receiver later discussed
+      that cultural and contextual interpretations of the emoji were different,
+      which highlights how emojis may not always convey the same meaning to
+      everyone — especially across generations and professional contexts.
+    </p>
+
+    <p>
+      ✅ <b>Lesson:</b> When communicating sensitive messages, especially in
+      professional settings, use emojis with care or supplement them with clear
+      text so the intent isn’t misread.
+    </p>
+  </div>
+
+</div>
+<style>
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-10px); }
+    }
+  </style>
+</section>
+<!-- 4. SURVEY / FEEDBACK -->
+<section id="survey">
+<h2 data-aos="fade-up">Survey & Feedback</h2>
+
+<div class="grid">
+    <div class="card" data-aos="fade-up" data-aos-delay="100">
+        <i class="fas fa-edit icon"></i>
+        <h3>Student Admission Survey</h3>
+
+        <iframe 
+            src="https://forms.gle/jTRTLA6yowFA4mcN7"
+            width="50%" 
+            height="400" 
+            style="border:none; border-radius:12px;">
+        </iframe>
+    </div>
+<div class="survey-card" data-aos="fade-up" data-aos-delay="300">
+
+<h3 style="text-align:center;font-size:30px;margin-bottom:25px;">
+📝 Emoji Era: Digital Communication Awareness Survey
+</h3>
+
+<div class="survey-q">
+<p>Q1. Do you use emojis regularly while chatting online? 😊</p>
+<div class="survey-options">
+<label><input type="radio" name="q1"> Yes</label>
+<label><input type="radio" name="q1"> No</label>
+</div>
+</div>
+
+<div class="survey-q">
+<p>Q2. Do emojis help you understand the emotion behind a message? 💬</p>
+<div class="survey-options">
+<label><input type="radio" name="q2"> Yes</label>
+<label><input type="radio" name="q2"> No</label>
+</div>
+</div>
+
+<div class="survey-q">
+<p>Q3. Do you think emojis mean different things to different age groups? 🧑‍🤝‍🧑</p>
+<div class="survey-options">
+<label><input type="radio" name="q3"> Yes</label>
+<label><input type="radio" name="q3"> No</label>
+</div>
+</div>
+
+<div class="survey-q">
+<p>Q4. Have you ever misunderstood a message because of an emoji? 😕</p>
+<div class="survey-options">
+<label><input type="radio" name="q4"> Yes</label>
+<label><input type="radio" name="q4"> No</label>
+</div>
+</div>
+
+<div class="survey-q">
+<p>Q5. Do you feel comfortable using emojis while communicating with elders? 👵</p>
+<div class="survey-options">
+<label><input type="radio" name="q5"> Yes</label>
+<label><input type="radio" name="q5"> No</label>
+</div>
+</div>
+
+<div class="survey-q">
+<p>Q6. Do you think excessive use of emojis can confuse communication? 🤯</p>
+<div class="survey-options">
+<label><input type="radio" name="q6"> Yes</label>
+<label><input type="radio" name="q6"> No</label>
+</div>
+</div>
+
+<div class="survey-q">
+<p>Q7. Should schools teach digital communication and emoji awareness? 🏫</p>
+<div class="survey-options">
+<label><input type="radio" name="q7"> Yes</label>
+<label><input type="radio" name="q7"> No</label>
+</div>
+</div>
+
+<div class="survey-q">
+<p>Q8. Do emojis make online communication more engaging than text alone? ✨</p>
+<div class="survey-options">
+<label><input type="radio" name="q8"> Yes</label>
+<label><input type="radio" name="q8"> No</label>
+</div>
+</div>
+
+<div class="survey-q">
+<p>Q9. Do you think emojis are appropriate in professional communication? 💼</p>
+<div class="survey-options">
+<label><input type="radio" name="q9"> Yes</label>
+<label><input type="radio" name="q9"> No</label>
+</div>
+</div>
+
+<div class="survey-q">
+<p>Q10. Is awareness about emoji usage important for effective digital communication? 🌐</p>
+<div class="survey-options">
+<label><input type="radio" name="q10"> Yes</label>
+<label><input type="radio" name="q10"> No</label>
+</div>
+</div>
+
+<div class="survey-submit" style="text-align:center;margin-top:25px;">
+<button onclick="alert('Thank you for your feedback 😊')">
+Submit Survey 🚀
+</button>
+</div>
+
+</div>
+
+
+</section>
+<section id="media">
+
+  <div class="card">
+    <h2>🖼️ Media Gallery – Infographics</h2>
+    <p>Visual insights on emoji usage across generations 📊</p>
+  </div>
+
+  <div style="display:flex; flex-wrap:wrap; gap:25px; justify-content:center; margin-top:30px;">
+
+    <!-- INFOGRAPHIC 1 -->
+    <div class="card" style="max-width:300px;">
+      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+           style="width:100%; border-radius:12px;">
+      <h3 style="margin-top:15px;">📊 Emoji Usage Statistics</h3>
+      <p>Frequency of emoji usage among Teens, Adults, and Seniors.</p>
+    </div>
+
+    <!-- INFOGRAPHIC 2 (FIXED IMAGE) -->
+    <div class="card" style="max-width:300px;">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80"
+           style="width:100%; border-radius:12px;">
+      <h3 style="margin-top:15px;">🌍 Generational Differences</h3>
+      <p>How Gen Z, Millennials, and Boomers interpret emojis differently.</p>
+    </div>
+
+    <!-- INFOGRAPHIC 3 -->
+    <div class="card" style="max-width:300px;">
+      <img src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51?auto=format&fit=crop&w=600&q=80"
+           style="width:100%; border-radius:12px;">
+      <h3 style="margin-top:15px;">💼 Emojis in Professional Life</h3>
+      <p>Appropriate vs inappropriate emoji use in workplace communication.</p>
+    </div>
+
+    <!-- INFOGRAPHIC 4 -->
+    <div class="card" style="max-width:300px;">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80"
+           style="width:100%; border-radius:12px;">
+      <h3 style="margin-top:15px;">⚠️ Emoji Miscommunication</h3>
+      <p>Examples of confusion caused by different emoji meanings.</p>
+    </div>
+
+    <!-- INFOGRAPHIC 5 -->
+    <div class="card" style="max-width:300px;">
+      <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80"
+           style="width:100%; border-radius:12px;">
+      <h3 style="margin-top:15px;">📱 Digital Awareness & Education</h3>
+      <p>Importance of teaching emoji literacy in schools and workplaces.</p>
+    </div>
+
+    <!-- INFOGRAPHIC 6 (NEW) -->
+    <div class="card" style="max-width:300px;">
+      <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=80"
+           style="width:100%; border-radius:12px;">
+      <h3 style="margin-top:15px;">🤖 Emojis & AI Communication</h3>
+      <p>The role of AI and smart devices in shaping emoji-based interactions.</p>
+    </div>
+<!-- 🪧 Awareness Posters Section -->
+<div class="card" style="margin-top:20px;">
+  <h2 style="text-align:center;">🪧 Emoji Awareness Posters</h2>
+  <p style="text-align:center;">Promoting safe, respectful, and smart digital communication 🌍</p>
+</div>
+
+<div style="display:flex; flex-wrap:wrap; gap:25px; justify-content:center; margin-top:30px;">
+
+  <!-- POSTER 1 -->
+  <div class="card" style="max-width:300px;">
+    <img src="poster1.jpg" style="width:100%; border-radius:12px;">
+    <h3 style="margin-top:15px;">💬 Think Before You Emoji</h3>
+    <p>
+      Emojis can change the tone of your message.  
+      Pause and think before sending them in serious or professional conversations.
+    </p>
+  </div>
+
+  <!-- POSTER 2 -->
+  <div class="card" style="max-width:300px;">
+    <img src="poster2.jpg" style="width:100%; border-radius:12px;">
+    <h3 style="margin-top:15px;">🌍 Different People, Different Meanings</h3>
+    <p>
+      The same emoji may be understood differently across cultures, age groups,
+      and platforms — always communicate with clarity.
+    </p>
+  </div>
+
+  <!-- POSTER 3 -->
+  <div class="card" style="max-width:300px;">
+    <img src="poster3.jpg" style="width:100%; border-radius:12px;">
+    <h3 style="margin-top:15px;">🔐 Respectful Emojis, Safe Internet</h3>
+    <p>
+      Positive and respectful emoji use helps create a friendly,
+      inclusive, and safe online environment for everyone.
+    </p>
+  </div>
+
+</div>
+<div class="card" style="margin-top:30px;">
+  <h2>🎥 Emoji Special Videos</h2>
+
+  <div class="yt-grid">
+
+    <div class="yt-thumb" data-id="izTznw3IGuw">
+      <img src="https://img.youtube.com/vi/izTznw3IGuw/hqdefault.jpg">
+      <div class="play-btn">▶</div>
+    </div>
+
+    <div class="yt-thumb" data-id="_vuOEGk7mXE">
+      <img src="https://img.youtube.com/vi/_vuOEGk7mXE/hqdefault.jpg">
+      <div class="play-btn">▶</div>
+    </div>
+
+    <div class="yt-thumb" data-id="nzU5IZc4-cc">
+      <img src="https://img.youtube.com/vi/nzU5IZc4-cc/hqdefault.jpg">
+      <div class="play-btn">▶</div>
+    </div>
+
+    <div class="yt-thumb" data-id="ksZn_jc2vcU">
+      <img src="https://img.youtube.com/vi/ksZn_jc2vcU/hqdefault.jpg">
+      <div class="play-btn">▶</div>
+    </div>
+
+  </div>
+</div></section>
+
+<section id="chatbot">
+<div class="faq-box">
+  <h2>❓ Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <h4>1. Why are emojis used in digital communication?</h4>
+    <p>Emojis help express emotions and tone clearly.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>2. Do emojis mean the same to everyone?</h4>
+    <p>No, meanings can change with age and culture.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>3. Why does Gen Z use emojis more?</h4>
+    <p>They grew up with smartphones and messaging apps.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>4. Can emojis replace words?</h4>
+    <p>No, they only support written communication.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>5. What is the use of GIFs?</h4>
+    <p>GIFs show reactions and emotions quickly.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>6. Are emojis professional?</h4>
+    <p>Only when used carefully in informal settings.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>7. Do emojis look same on all devices?</h4>
+    <p>No, design differs across platforms.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>8. Can emojis cause misunderstanding?</h4>
+    <p>Yes, different interpretations can confuse.</p>
+  </div>
+
+  <div class="faq-item">
+    <h4>9. Why are emojis popular?</h4>
+    <p>They make conversations expressive and fun.</p>
+  </div>
+</div>
+
+</section>
+
+<!-- FLOATING CHATBOT BUTTON -->
+<button onclick="toggleChat()" 
+style="
+position:fixed;
+bottom:20px;
+right:20px;
+padding:18px 28px;        /* 🔥 size bada */
+border:none;
+border-radius:35px;
+background:#ffd54f;
+font-weight:700;
+font-size:18px;          /* 🔥 text bada */
+cursor:pointer;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+z-index:3000;
+display:flex;
+align-items:center;
+gap:10px;
+">
+😊 Emoji Bot
+</button>
+
+<!-- CHAT WINDOW -->
+<div id="chatBox" 
+style="
+display:none;
+position:fixed;
+bottom:80px;
+right:20px;
+width:300px;
+border-radius:15px;
+padding:12px;
+background:#fffde7;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+z-index:3000;
+">
+
+  <p style="text-align:center;font-weight:700;">
+    🤖 Emoji Era Assistant
+  </p>
+
+  <div id="chatArea" 
+  style="
+  height:180px;
+  border:1px solid #ffd54f;
+  border-radius:10px;
+  overflow:auto;
+  margin-bottom:8px;
+  padding:8px;
+  background:white;
+  ">
+    <p><b>Bot:</b> Hi! Ask me about emojis, GIFs, or generations 😊</p>
+  </div>
+
+  <input type="text" id="userMsg" 
+  placeholder="Type your question..." 
+  style="width:100%; padding:6px; border-radius:8px; border:1px solid #ccc;">
+
+  <br><br>
+
+  <button onclick="sendMsg()" 
+  style="width:100%; padding:8px; border:none; border-radius:10px; background:#3a3a70; color:white;">
+    Send
+  </button>
+</div>
+<script>
+function toggleChat() {
+  let chat = document.getElementById("chatBox");
+  chat.style.display = (chat.style.display === "none" || chat.style.display === "")
+    ? "block"
+    : "none";
+}
+
+function sendMsg() {
+  let input = document.getElementById("userMsg");
+  let msg = input.value.toLowerCase();
+  if (msg === "") return;
+
+  let chatArea = document.getElementById("chatArea");
+  chatArea.innerHTML += "<p><b>You:</b> " + input.value + "</p>";
+  input.value = "";
+
+  let reply = "Emojis make digital communication expressive 😊";
+
+  if (msg.includes("emoji")) {
+    reply = "Emojis convey emotions, but meanings may differ across generations.";
+  }
+  else if (msg.includes("gif")) {
+    reply = "GIFs are popular among younger generations for quick expression.";
+  }
+  else if (msg.includes("generation")) {
+    reply = "Older generations use emojis carefully, younger ones use them freely.";
+  }
+  else if (msg.includes("professional")) {
+    reply = "In professional chats, emojis should be used minimally.";
+  }
+  else if (msg.includes("miscommunication")) {
+    reply = "Emoji miscommunication happens due to age, culture, and context differences.";
+  }
+  else {
+    reply = "Ask about emojis, GIFs, generations, or digital awareness 🌍";
+  }
+
+  chatArea.innerHTML += "<p><b>Bot:</b> " + reply + "</p>";
+  chatArea.scrollTop = chatArea.scrollHeight;
+}
+</script>
+</section>
+</section>
+
+<!-- 7. COMMUNITY FORUM / DISCUSSION -->
+<section id="forum">
+<h2 data-aos="fade-up">Community Forum</h2>
+
+<div class="grid">
+    <div class="card" data-aos="fade-up" data-aos-delay="100">
+        <i class="fas fa-comments icon"></i>
+        <h3>Share Experiences / Ask Questions</h3>
+        <p>
+            Engage with peers, discuss learning tips, and explore detailed discussion 
+            on our official Video Boost blog below.
+        </p>
+
+        <!-- Embedded Blog -->
+        <div style="margin-top:20px;">
+            <iframe 
+                src="https://gauricepemoji.blogspot.com/2026/02/emoji-era-digital-communication_19.html"
+                width="100%" 
+                height="500px"
+                style="border-radius:15px; border:1px solid #ddd; box-shadow:0 10px 25px rgba(0,0,0,0.1);">
+            </iframe>
+        </div>
+
+    </div>
+</div>
+
+</section><section id="resources">
+
+  <div class="card">
+    <h2>📚 Learning Resources</h2>
+    <p>Explore trusted articles, research papers, and digital communication guides.</p>
+  </div>
+
+  <div style="display:flex; flex-wrap:wrap; gap:25px; justify-content:center; margin-top:30px;">
+
+    <!-- RESOURCE 1 -->
+    <div class="card" style="max-width:300px;">
+      <h3>🌐 Unicode Emoji List</h3>
+      <p>Official emoji meanings and updates from Unicode Consortium.</p>
+      <a href="https://unicode.org/emoji/charts/full-emoji-list.html" target="_blank">
+        Visit Website 🔗
+      </a>
+    </div>
+
+    <!-- RESOURCE 2 -->
+    <div class="card" style="max-width:300px;">
+      <h3>📊 Pew Research – Digital Communication</h3>
+      <p>Research reports on emoji usage and digital communication trends.</p>
+      <a href="https://www.pewresearch.org/search/emoji/" target="_blank">
+        Read Research 🔗
+      </a>
+    </div>
+
+    <!-- RESOURCE 3 -->
+    <div class="card" style="max-width:300px;">
+      <h3>📱 Common Sense Media</h3>
+      <p>Guides on understanding emojis and digital communication.</p>
+      <a href="https://www.commonsensemedia.org/articles/parents-ultimate-guide-to-emojis" target="_blank">
+        Explore Guides 🔗
+      </a>
+    </div>
+
+    <!-- RESOURCE 4 (UPDATED - Emoji Research) -->
+    <div class="card" style="max-width:300px;">
+      <h3>💼 Emoji Research Studies</h3>
+      <p>Academic research papers on emoji meaning, usage, and communication impact.</p>
+      <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0144296" target="_blank">
+        View Research Paper 🔗
+      </a>
+    </div>
+
+    <!-- RESOURCE 5 (UPDATED - Emoji Development Official) -->
+    <div class="card" style="max-width:300px;">
+      <h3>🛠 Unicode Emoji Development</h3>
+      <p>Learn how new emojis are proposed, reviewed, and officially approved.</p>
+      <a href="https://unicode.org/emoji/proposals.html" target="_blank">
+        Explore Development Process 🔗
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- UPDATED CONTACT SECTION -->
+<section id="contact">
+  <div class="card" style="max-width:650px; margin:0 auto; padding:35px; text-align:center;">
+
+    <h2>📞 Gauri Pandey</h2>
+
+    <!-- Profile Photo -->
+    <img src="gauri.jpg" alt="Gauri Pandey"
+      style="width:150px;height:150px;border-radius:50%;
+      object-fit:cover;display:block;margin:20px auto;
+      box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+
+    <!-- DETAILS + QR -->
+    <div style="display:flex; justify-content:space-between; align-items:center;
+                gap:40px; margin-top:30px; flex-wrap:wrap;">
+
+      <!-- LEFT : DETAILS -->
+      <div style="text-align:left; font-size:18px; line-height:2;">
+        <p>📧 <a href="mailto:pandeygauri1509@gmail.com">pandeygauri1509@gmail.com</a></p>
+        <p>📸 <a href="https://instagram.com/_iamgauri._" target="_blank">@_iamgauri._</a></p>
+        <p>👻 <a href="https://snapchat.com/add/iamgauri_1509" target="_blank">@iamgauri_1509</a></p>
+        <p>📱 <a href="https://wa.me/919918633247" target="_blank">+91 99186 33247</a></p>
+        <p>🏠 Bhiwandi, Thane – 421302</p>
+      </div>
+
+      <!-- RIGHT : QR -->
+      <div style="text-align:center;">
+        <h3 style="margin-bottom:10px;">Scan Me</h3>
+        <img src="QR.png" alt="QR Code"
+          style="width:180px;border-radius:12px;
+          box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<div class="nav-btns">
+<button onclick="prevSection()">⬅ Previous</button>
+<button onclick="nextSection()">Next ➡</button>
+</div>
+
+<footer>© 2026 Emoji Era Awareness Project 🌟</footer>
+
+<script>
+const sections=[...document.querySelectorAll("section")];
+let current=0;
+
+function openMenu(){drawer.style.left="0";}
+function closeMenu(){drawer.style.left="-260px";}
+function showPage(id){
+sections.forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+current=sections.findIndex(s=>s.id===id);
+closeMenu();
+}
+function nextSection(){sections[current].classList.remove("active");current=(current+1)%sections.length;sections[current].classList.add("active");}
+function prevSection(){sections[current].classList.remove("active");current=(current-1+sections.length)%sections.length;sections[current].classList.add("active");}
+function showAnswer(){botAnswer.innerText="Emoji miscommunication occurs due to age, culture, and context differences.";}
+
+/* Emoji generator */
+const emojis=["😊","💬","📱","🌍","🎉","💡","🤖","😎","❤️","😂"];
+for(let i=0;i<40;i++){
+let s=document.createElement("span");
+s.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+s.style.left=Math.random()*100+"vw";
+s.style.fontSize=(20+Math.random()*30)+"px";
+s.style.animationDuration=(15+Math.random()*20)+"s";
+emojiBg.appendChild(s);
+}
+
+document.querySelectorAll(".yt-thumb").forEach(function(thumb){
+  thumb.addEventListener("click", function(){
+    const videoId = this.getAttribute("data-id");
+    // Open YouTube video in same tab
+    window.location.href = "https://www.youtube.com/watch?v=" + videoId;
+    
+    // Agar new tab me kholna ho, use:
+    // window.open("https://www.youtube.com/watch?v=" + videoId, "_blank");
+  });
+});
+
+</script>
+
+</body>
+</html>
+
+
